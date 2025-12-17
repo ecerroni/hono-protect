@@ -1,0 +1,49 @@
+{
+  "name": "@ric0/hono-protect",
+  "version": "0.0.0",
+  "description": "Boolean logic (AND, OR, NOT) middleware wrapper for Hono",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "yarn lint && tsup",
+    "test": "vitest run",
+    "lint": "eslint src --quiet --ext .ts && tsc --noEmit",
+    "lint:fix": "yarn lint --fix",
+    "release:patch": "npm version patch",
+    "release:minor": "npm version minor",
+    "release:major": "npm version major",
+    "prepublishOnly": "yarn build",
+    "preversion": "yarn test",
+    "postversion": "git push --follow-tags && npm publish --access public"
+  },
+  "keywords": [
+    "hono",
+    "middleware",
+    "auth",
+    "authorization",
+    "guard",
+    "protect"
+  ],
+  "peerDependencies": {
+    "hono": "^4.0.0"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.50.0",
+    "@typescript-eslint/parser": "^8.50.0",
+    "eslint": "^9.39.2",
+    "hono": "^4.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0"
+  },
+  "author": "Enrico",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ecerroni/hono-protect"
+  }
+}
